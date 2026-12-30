@@ -5,38 +5,108 @@
   --mint: #D2EBD7;
   --ink: #17351f;
 }
+
 * { box-sizing: border-box; }
 html { min-width: 320px; background: #fff; }
 body { margin: 0; color: var(--ink); font-family: 'Montserrat', sans-serif; }
+
 .hero { width: 100%; overflow: hidden; background: var(--green); line-height: 0; }
 .hero img { display: block; width: 100%; height: auto; max-height: 265px; object-fit: cover; object-position: center; }
+
 .page { min-height: calc(100vh - 210px); padding: 0 18px 48px; background: #fff; }
 .link-panel {
   width: min(100%, 440px); margin: 0 auto; padding: 27px 25px 23px;
   background: var(--mint); border: 1px solid #b9d9c1; border-top: 0;
   border-radius: 0 0 24px 24px; box-shadow: 0 3px 5px #00000018;
 }
+
 .intro { display: none; }
 .eyebrow { margin: 0 0 8px; color: #28763a; font-size: 9px; font-weight: 800; letter-spacing: 1.05px; }
 h1 { margin: 0; color: #087d20; font-size: clamp(21px, 5vw, 27px); font-weight: 900; }
 .subtitle { margin: 7px 0 0; color: #4d7657; font-size: 11px; font-weight: 500; }
+
 .document-links { display: grid; gap: 19px; padding: 0 0 8px; }
+
+/* Bar hijau dengan bentuk ujung kanan lancip dan kiri berlekuk mengikuti hexagon */
 .doc-link {
-  position: relative; display: flex; align-items: center; min-height: 47px;
-  padding: 0 17px 0 48px; border-radius: 7px 18px 18px 7px;
-  background: linear-gradient(180deg, #039A17, #008B1B); color: #fff;
-  text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .25px;
-  box-shadow: 0 2px 2px #006b1928; transition: transform .18s ease, filter .18s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Teks berada di tengah seperti pada gambar */
+  min-height: 36px;
+  margin-left: 22px; /* Memberi ruang untuk hexagon di sebelah kiri */
+  padding: 0 24px 0 32px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .25px;
+  /* Menggunakan filter drop-shadow karena box-shadow akan terpotong oleh clip-path */
+  filter: drop-shadow(0 2px 2px rgba(0, 107, 25, 0.25));
+  transition: transform .18s ease, filter .18s ease;
 }
-.doc-link:hover { transform: translateX(3px); filter: brightness(1.06); }
+
+/* Pseudo-element untuk membentuk background hijau berujung lancip */
+.doc-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #039A17, #008B1B);
+  /* Kiri berlekuk masuk (menempel dengan sudut hexagon), kanan lancip (hexagon tip) */
+  clip-path: polygon(
+    0% 0%,
+    calc(100% - 14px) 0%,
+    100% 50%,
+    calc(100% - 14px) 100%,
+    0% 100%,
+    12px 50%
+  );
+  border-radius: 4px;
+}
+
+/* Memastikan teks berada di atas layer background */
+.doc-link > * {
+  position: relative;
+  z-index: 1;
+}
+
+.doc-link:hover {
+  transform: translateX(4px);
+  filter: brightness(1.06) drop-shadow(0 3px 4px rgba(0, 107, 25, 0.3));
+}
 .doc-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* Bentuk Hexagon Oranye untuk Nomor */
 .number {
-  position: absolute; left: -1px; top: 50%; transform: translateY(-50%);
-  display: grid; place-items: center; width: 37px; height: 37px;
-  color: #fff; background: var(--orange); border: 3px solid var(--mint);
-  border-radius: 11px 50% 50% 11px; font-size: 13px; font-weight: 800;
+  position: absolute;
+  left: -24px; /* Digeser ke kiri agar pas mengunci dengan lekukan bar hijau */
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 38px;
+  color: #fff;
+  background: var(--orange);
+  font-size: 13px;
+  font-weight: 800;
+  z-index: 2;
+  /* Potongan bentuk hexagon datar (flat-top hexagon) */
+  clip-path: polygon(
+    25% 0%,
+    75% 0%,
+    100% 50%,
+    75% 100%,
+    25% 100%,
+    0% 50%
+  );
+  /* Efek celah/border mint di sekeliling hexagon agar terlihat terpisah dari bar hijau */
+  filter: drop-shadow(0 0 0 2px var(--mint));
 }
+
 .footer-note { margin: 22px 0 0; color: #5d8767; text-align: center; font-size: 9px; font-weight: 600; letter-spacing: .35px; }
+
 @media (min-width: 700px) {
   .hero img { max-height: 280px; }
   .page { padding-top: 0; }
@@ -46,4 +116,5 @@ h1 { margin: 0; color: #087d20; font-size: clamp(21px, 5vw, 27px); font-weight: 
 @media (max-width: 390px) {
   .link-panel { padding-inline: 20px; }
   .document-links { gap: 16px; }
+  .doc-link { font-size: 11px; padding: 0 20px 0 28px; }
 }
