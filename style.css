@@ -25,7 +25,7 @@ body { margin: 0; color: var(--ink); font-family: 'Montserrat', sans-serif; }
 h1 { margin: 0; color: #087d20; font-size: clamp(21px, 5vw, 27px); font-weight: 900; }
 .subtitle { margin: 7px 0 0; color: #4d7657; font-size: 11px; font-weight: 500; }
 
-.document-links { display: grid; gap: 19px; padding: 0 0 8px; }
+.document-links { display: grid; gap: 30px; padding: 0 0 8px; }
 
 /* Bar hijau dengan bentuk ujung kanan lancip dan kiri berlekuk mengikuti hexagon */
 .doc-link {
