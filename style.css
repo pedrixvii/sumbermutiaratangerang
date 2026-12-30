@@ -77,6 +77,9 @@ h1 { margin: 0; color: #087d20; font-size: clamp(21px, 5vw, 27px); font-weight: 
 }
 .doc-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
+.number svg {
+  display: block;
+}
 /* Bentuk Hexagon Oranye untuk Nomor */
 .number {
   position: absolute;
