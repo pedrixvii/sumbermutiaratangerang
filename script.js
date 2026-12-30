@@ -12,7 +12,13 @@ window.BSSMT_DOCUMENTS.forEach((doc) => {
   number.className = 'number';
   number.textContent = doc.number;
 
-  link.append(number, document.createTextNode(doc.title));
+  // Bungkus teks judul dengan <span> agar z-index berfungsi dan tampil di atas background
+  const title = document.createElement('span');
+  title.className = 'doc-title';
+  title.textContent = doc.title;
+
+  link.append(number, title);
+
   if (!doc.url || doc.url.startsWith('URL_DI_SINI')) {
     link.removeAttribute('href');
     link.classList.add('is-unconfigured');
