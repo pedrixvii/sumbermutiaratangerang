@@ -32,18 +32,24 @@ h1 { margin: 0; color: #087d20; font-size: clamp(21px, 5vw, 27px); font-weight: 
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center; /* Teks berada di tengah seperti pada gambar */
+  justify-content: center;
   min-height: 36px;
-  margin-left: 22px; /* Memberi ruang untuk hexagon di sebelah kiri */
-  padding: 0 24px 0 32px;
+  margin-left: 22px;
+  padding: 0 22px 0 30px; /* Padding kanan & kiri bisa sedikit dikurangi */
   color: #fff;
   text-decoration: none;
-  font-size: 12px;
+  font-size: clamp(10px, 3vw, 12px); /* Ukuran huruf otomatis menyesuaikan lebar layar HP */
   font-weight: 600;
-  letter-spacing: .25px;
-  /* Menggunakan filter drop-shadow karena box-shadow akan terpotong oleh clip-path */
+  letter-spacing: .2px;
   filter: drop-shadow(0 2px 2px rgba(0, 107, 25, 0.25));
   transition: transform .18s ease, filter .18s ease;
+}
+
+/* Mencegah teks turun ke bawah */
+.doc-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Jika layar sangat kecil & teks kepanjangan, otomatis jadi "..." */
 }
 
 /* Pseudo-element untuk membentuk background hijau berujung lancip */
