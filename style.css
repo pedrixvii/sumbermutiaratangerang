@@ -1,0 +1,49 @@
+:root {
+  --green: #039A17;
+  --green-dark: #087D20;
+  --orange: #EF7124;
+  --mint: #D2EBD7;
+  --ink: #17351f;
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; background: #fff; }
+body { margin: 0; color: var(--ink); font-family: 'Montserrat', sans-serif; }
+.hero { width: 100%; overflow: hidden; background: var(--green); line-height: 0; }
+.hero img { display: block; width: 100%; height: auto; max-height: 265px; object-fit: cover; object-position: center; }
+.page { min-height: calc(100vh - 210px); padding: 0 18px 48px; background: #fff; }
+.link-panel {
+  width: min(100%, 440px); margin: 0 auto; padding: 27px 25px 23px;
+  background: var(--mint); border: 1px solid #b9d9c1; border-top: 0;
+  border-radius: 0 0 24px 24px; box-shadow: 0 3px 5px #00000018;
+}
+.intro { display: none; }
+.eyebrow { margin: 0 0 8px; color: #28763a; font-size: 9px; font-weight: 800; letter-spacing: 1.05px; }
+h1 { margin: 0; color: #087d20; font-size: clamp(21px, 5vw, 27px); font-weight: 900; }
+.subtitle { margin: 7px 0 0; color: #4d7657; font-size: 11px; font-weight: 500; }
+.document-links { display: grid; gap: 19px; padding: 0 0 8px; }
+.doc-link {
+  position: relative; display: flex; align-items: center; min-height: 47px;
+  padding: 0 17px 0 48px; border-radius: 7px 18px 18px 7px;
+  background: linear-gradient(180deg, #039A17, #008B1B); color: #fff;
+  text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .25px;
+  box-shadow: 0 2px 2px #006b1928; transition: transform .18s ease, filter .18s ease;
+}
+.doc-link:hover { transform: translateX(3px); filter: brightness(1.06); }
+.doc-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.number {
+  position: absolute; left: -1px; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 37px; height: 37px;
+  color: #fff; background: var(--orange); border: 3px solid var(--mint);
+  border-radius: 11px 50% 50% 11px; font-size: 13px; font-weight: 800;
+}
+.footer-note { margin: 22px 0 0; color: #5d8767; text-align: center; font-size: 9px; font-weight: 600; letter-spacing: .35px; }
+@media (min-width: 700px) {
+  .hero img { max-height: 280px; }
+  .page { padding-top: 0; }
+  .link-panel { padding: 32px 28px 25px; }
+  .document-links { gap: 21px; }
+}
+@media (max-width: 390px) {
+  .link-panel { padding-inline: 20px; }
+  .document-links { gap: 16px; }
+}
