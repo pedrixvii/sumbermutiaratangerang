@@ -107,14 +107,21 @@ h1 { margin: 0; color: #087d20; font-size: clamp(21px, 5vw, 27px); font-weight: 
 
 .footer-note { margin: 22px 0 0; color: #5d8767; text-align: center; font-size: 9px; font-weight: 600; letter-spacing: .35px; }
 
+/* Untuk layar Desktop / Tablet (lebar 700px ke atas) */
 @media (min-width: 700px) {
   .hero img { max-height: 280px; }
   .page { padding-top: 0; }
   .link-panel { padding: 32px 28px 25px; }
-  .document-links { gap: 21px; }
+  .document-links { 
+    gap: 21px; /* <-- Ubah angka ini untuk jarak di desktop */
+  }
 }
+
+/* Untuk layar HP kecil (lebar 390px ke bawah) */
 @media (max-width: 390px) {
   .link-panel { padding-inline: 20px; }
-  .document-links { gap: 16px; }
+  .document-links { 
+    gap: 16px; /* <-- Ubah angka ini untuk jarak di HP kecil */
+  }
   .doc-link { font-size: 11px; padding: 0 20px 0 28px; }
 }
